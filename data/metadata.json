@@ -1,0 +1,2493 @@
+{
+ "generated": "2026-12-17",
+ "note": "Facts measured from the S3 catalog on 2026-12-17. Null means not applicable or not yet known (shown as TBD). Target schemas and table names are proposals.",
+ "schemaNotes": {
+  "raw_fire_history": "Fire perimeters and burn history",
+  "raw_fire_incidents": "Incident, damage and fire-department data",
+  "raw_property": "Parcels, buildings and house prices",
+  "raw_people": "Census, resilience and value-of-life data",
+  "raw_hazard": "Hazard, fuels, weather and WUI zones",
+  "ref_geography": "Boundary reference layers",
+  "prod_fire_frequency": "Fire-frequency stage outputs",
+  "prod_imputation": "Value-imputation outputs",
+  "prod_damage_model": "Damage-model outputs",
+  "prod_bric": "BRIC outputs",
+  "prod_wei": "WUI exposure index outputs",
+  "prod_risk_index": "Risk-index inputs",
+  "prod_shared": "Shared caches"
+ },
+ "datasets": [
+  {
+   "layer": "Source",
+   "schema": "raw_fire_history",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 1254160,
+   "attributes": 86,
+   "size": "3 GB",
+   "files": 1,
+   "granularity": "Point",
+   "keyFields": [
+    "OBJECTID",
+    "GlobalID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "inform",
+   "name": "InFORM Fire Occurrence Data Records",
+   "table": "raw_fire_history.inform",
+   "provider": "National Interagency Fire Center",
+   "format": "GeoJSON",
+   "vintage": "1922-2026",
+   "links": [
+    "https://data-nifc.opendata.arcgis.com/datasets/nifc::inform-fire-occurrence-data-records/about"
+   ],
+   "feeds": [
+    "X"
+   ],
+   "sizeBytes": 2855354792,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Point",
+   "crs": 4326,
+   "partitioning": "none; single file inform_fire_occurrence_conus.geojson",
+   "sourcePath": "raw/InFORM/inform_fire_occurrence_conus.geojson",
+   "updateFrequency": null,
+   "notes": "86 feature properties (excluding GeoJSON top-level 'id' and 'geometry'). Full scan of all 1,254,160 features verified 'OBJECTID' and 'GlobalID' are 100% unique and non-null; 'FORID' has 0 nulls but 100 duplicates; 'UniqueFireIdentifier' has 216,094 nulls and 3,962 duplicates. Stored GeoJSON coordinates are WGS84 lon/lat (RFC 7946 EPSG:4326; source ArcGIS service native CRS was EPSG:3857). CalendarYear spans 1922-2026; FireDiscoveryDateTime epoch ms spans 1970-01-01 to 2026-09-08. NIFC ArcGIS item (60a94840152b4a89bec467a9f052f135) is a live operational feed but does not state a fixed refresh schedule (updateFrequency=null). Not read by the current WUI pipeline. Could alternatively fit 'raw_fire_incidents' (point occurrences), but 'raw_fire_history' is retained as wildfire occurrence history.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_fire_history",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 98168,
+   "attributes": 19,
+   "size": "1 GB",
+   "files": 1,
+   "granularity": "Polygon",
+   "keyFields": [
+    "OBJECTID",
+    "GlobalID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "ifph",
+   "name": "Interagency Fire Perimeter History (IFPH)",
+   "table": "raw_fire_history.ifph",
+   "provider": "National Interagency Fire Center",
+   "format": "GeoJSON",
+   "vintage": "1860-2024",
+   "links": [
+    "https://wildfire-risk-assessments-nifc.hub.arcgis.com/datasets/nifc::interagencyfireperimeterhistory-allyears-view/about"
+   ],
+   "feeds": [
+    "X",
+    "Lp"
+   ],
+   "sizeBytes": 1170105949,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Polygon",
+   "crs": 4326,
+   "partitioning": "none; single file InterAgencyFirePerimeterHistory_1800_2025.geojson",
+   "sourcePath": "raw/IFPH/InterAgencyFirePerimeterHistory_1800_2025.geojson",
+   "updateFrequency": "Annual",
+   "notes": "19 feature properties (excluding GeoJSON 'id' and 'geometry'); geometry mix is 91,321 Polygon and 6,847 MultiPolygon features in WGS84 lon/lat (EPSG:4326). Full scan of all 98,168 features verified 'OBJECTID' and 'GlobalID' are 100% unique and non-null; 'IRWINID' has 89,873 nulls and 356 duplicates; 'UNQE_FIRE_ID' has 42,285 nulls and 13,538 duplicates. Although filename says 1800_2025, valid modern calendar years in FIRE_YEAR/FIRE_YEAR_INT end at 2024, and the columns contain sentinel/malformed codes ('0', '1', '1000'-'1508', and 268 records coded '9999' for unknown year); pipeline run 1 uses IFPH only for 1984-2019 wildfires. NIFC item description notes agency perimeters are typically collected once annually.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_fire_history",
+   "access": "Web download",
+   "governance": "Public, attribution required",
+   "records": 53499,
+   "attributes": 35,
+   "size": "5 GB",
+   "files": 135,
+   "granularity": "Polygon, Raster",
+   "keyFields": [
+    "event_id",
+    "irwinid"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "mtbs",
+   "name": "Monitoring Trends in Burn Severity (MTBS)",
+   "table": "raw_fire_history.mtbs",
+   "provider": "USGS and USDA Forest Service",
+   "format": "GeoTIFF, Shapefile, XML",
+   "vintage": "1984-2026",
+   "links": [
+    "https://burnseverity.cr.usgs.gov/products/mtbs",
+    "https://burnseverity.cr.usgs.gov/direct-download"
+   ],
+   "feeds": [
+    "X",
+    "Lp"
+   ],
+   "sizeBytes": 5223358595,
+   "governanceSource": "https://www.mtbs.gov/data-availability",
+   "geometryType": "Polygon, Raster",
+   "crs": null,
+   "partitioning": "1 national perimeter shapefile (bsp_perims_DD.*, 5 sidecar files) plus 65 annual burn-severity GeoTIFFs (+ 65 XML metadata files) split by region and year: mtbs_CONUS_<1984..2026>.tif (43 yrs), mtbs_AK_<2014..2024,2026>.tif (12 yrs), mtbs_HI_<2015..2019,2021..2024>.tif (9 yrs), mtbs_PR_2013.tif (1 yr)",
+   "sourcePath": "raw/MTBS/",
+   "updateFrequency": "Quarterly",
+   "notes": "records=53,499 and attributes=35 (excluding geometry) reflect the perimeter shapefile bsp_perims_DD.shp (Polygon and MultiPolygon); raster pixels are not counted as records. Full scan of bsp_perims_DD.shp found 49,724 distinct 'event_id' values across 53,499 features (3,775 multi-part/duplicate event rows), and 'ig_date' ranges 1951-06-25 to 2026-08-22 (rasters cover 1984-2026 for CONUS; OCONUS rasters have missing years such as AK 2025, HI 2020/2025/2026, PR all years except 2013). crs=null because layers use four different CRSs: bsp_perims_DD.shp is EPSG:4269; CONUS (156,336 x 101,538 px, 30 m, Byte, nodata=0) and PR (12,846 x 6,768 px, 30 m) rasters are EPSG:5070; AK rasters (125,270 x 65,974 px, 30 m) are EPSG:3338; HI rasters (20,385 x 12,600 px, 30 m) are ESRI:102007. FGDC XML <useconst> requires proper acknowledgement of information sources.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_fire_history",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 1771663,
+   "attributes": 25,
+   "size": "667 MB",
+   "files": 12,
+   "granularity": "Point, Polygon",
+   "keyFields": [
+    "Fire_ID",
+    "MTBS_ID",
+    "IRWIN_ID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "usgs",
+   "name": "USGS wildfire building loss and perimeters",
+   "table": "raw_fire_history.usgs",
+   "provider": "U.S. Geological Survey",
+   "format": "CSV, Shapefile, ZIP",
+   "vintage": "2002-2022",
+   "links": [
+    "https://www.usgs.gov/data/wildfire-building-destruction-and-exposure-conterminous-united-states-2002-2022",
+    "https://data.usgs.gov/datacatalog/data/USGS:68a75d18d4be02616520f4e0"
+   ],
+   "feeds": [
+    "Lp"
+   ],
+   "sizeBytes": 666500723,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Point, Polygon",
+   "crs": null,
+   "partitioning": "none; CONUS multi-component release (CONUS_bldg_loss_pts_2002_2022/ shapefile + archive zip, WF_perims_2002_2022/WF_perims_2002_2022.zip, CONUS_WF_bldg_loss_event_summary_2002_2022.csv, Data_dictionary.csv)",
+   "sourcePath": "raw/USGS/",
+   "updateFrequency": "Static",
+   "notes": "records=1,771,663 sums the 3 unique data tables: 1,770,939 PointZ features in CONUS_bldg_loss_pts_2002_2022.shp (12 fields) + 362 Polygon features in WF_perims_2002_2022.zip (7 fields) + 362 rows in CONUS_WF_bldg_loss_event_summary_2002_2022.csv (15 columns). Excludes Data_dictionary.csv (38 metadata rows, 6 columns; 1,771,701 rows and 31 union columns if included) and avoids double-counting CONUS_bldg_loss_pts_2002_2022.zip (40.97 MB archive copy stored alongside its 8 extracted shapefile sidecars). attributes=25 is the union of non-geometry data columns across the 3 data tables. crs=null because the 2 spatial layers use different CRSs and one has no EPSG code: building points use custom Albers Equal Area 'AEA_WGS84' (WGS84 datum, lat_0=23, lon_0=-96, lat_1=29.5, lat_2=45.5), whereas WF_perims uses EPSG:6350 (NAD83(2011) / Conus Albers). Full scan found 361 distinct Fire_ID values across 362 event/perimeter rows (1 duplicate Fire_ID) and no per-building unique ID column in the points shapefile (FID is shapefile row sequence). Contains both fire perimeters and building loss records.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_fire_history",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 36228,
+   "attributes": 121,
+   "size": "409 MB",
+   "files": 2,
+   "granularity": "Polygon",
+   "keyFields": [
+    "OBJECTID",
+    "poly_IRWINID",
+    "GlobalID",
+    "attr_UniqueFireIdentifier"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "wfigs",
+   "name": "WFIGS Interagency Fire Perimeters",
+   "table": "raw_fire_history.wfigs",
+   "provider": "National Interagency Fire Center",
+   "format": "GeoPackage, GeoJSON",
+   "vintage": "2016-2026",
+   "links": [
+    "https://wfigs-nifc.hub.arcgis.com/pages/wfigs-fire-history",
+    "https://data-nifc.opendata.arcgis.com/datasets/nifc::wfigs-interagency-fire-perimeters/about"
+   ],
+   "feeds": [
+    "X",
+    "Lp"
+   ],
+   "sizeBytes": 408694780,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Polygon",
+   "crs": 4326,
+   "partitioning": "none; 2 files in raw/WFIGS/: WFIGS_Interagency_Perimeters_2016_2026.gpkg and WFIGS_Interagency_Perimeters_2016_2026.geojson",
+   "sourcePath": "raw/WFIGS/",
+   "updateFrequency": "Every 5 minutes (live service)",
+   "notes": "The two files are NOT identical copies: WFIGS_Interagency_Perimeters_2016_2026.gpkg (layer 'Perimeters') holds 36,033 MultiPolygon features (117 non-geometry attributes, discovery dates 2016-03-24 to 2026-04-07) and is the file read by prep/fire-frequency; WFIGS_Interagency_Perimeters_2016_2026.geojson was pulled from WFIGS_Interagency_Perimeters_Current and holds 195 Polygon/MultiPolygon features (119 non-geometry attributes, discovery dates Apr-Sep 2026). Only 1 'poly_IRWINID' overlaps between the two files (36,227 distinct perimeters across 36,228 summed features). Full scan verified 'OBJECTID' and 'poly_IRWINID' are 100% unique within the GeoPackage (36,033/36,033), while 'attr_UniqueFireIdentifier' has 36,016 distinct values. Union of non-geometry column names is 121.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_fire_incidents",
+   "access": "Web download",
+   "governance": "Licensed with specific terms",
+   "records": 132522,
+   "attributes": 44,
+   "size": "90 MB",
+   "files": 2,
+   "granularity": "Point",
+   "keyFields": [
+    "GLOBALID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "dins",
+   "name": "CAL FIRE Damage Inspection (DINS)",
+   "table": "raw_fire_incidents.dins",
+   "provider": "CAL FIRE",
+   "format": "GeoPackage, Parquet",
+   "vintage": "2013-2025",
+   "links": [
+    "https://publish.data.ca.gov/dataset/cal-fire-damage-inspection-dins-data"
+   ],
+   "feeds": [
+    "Lp"
+   ],
+   "sizeBytes": 90227795,
+   "governanceSource": "https://hub-calfire-forestry.hub.arcgis.com/pages/terms-of-service",
+   "geometryType": "Point",
+   "crs": 6414,
+   "partitioning": "none; raw/DINS/ holds dins_calfire_postfire_2013_2025.gpkg and derived tabular copy dins_with_structure_type.parquet",
+   "sourcePath": "raw/DINS/",
+   "updateFrequency": null,
+   "notes": "Both files contain the exact same 132,522 California post-fire structure inspection records and identical 44 non-geometry attribute columns (265,044 rows if summing both format copies). dins_calfire_postfire_2013_2025.gpkg (78,872,576 B, layer 'POSTFIRE') stores Point geometries in EPSG:6414 (NAD83(2011) / California Albers); dins_with_structure_type.parquet (11,355,219 B) is a plain Parquet conversion without a WKB geometry column (retaining LATITUDE/LONGITUDE columns) read by prep/damage-model. Full scan verified 'GLOBALID' is 100% unique and non-null (132,522/132,522); 'INCIDENTSTARTDATE' spans 2013-08-07 to 2025-11-23. CAL FIRE updates DINS event-driven during/after incidents without stating a fixed schedule (updateFrequency=null).",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_fire_incidents",
+   "access": "REST API / ArcGIS layer",
+   "governance": "Licensed with specific terms",
+   "records": 410217,
+   "attributes": 58,
+   "size": "15 MB",
+   "files": 1,
+   "granularity": "Point, Polygon",
+   "keyFields": [
+    "neris_id",
+    "OBJECTID",
+    "department_neris_id",
+    "station_neris_id"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "neris-fire-departments",
+   "name": "NERIS Public: Fire Departments",
+   "table": "raw_fire_incidents.neris_fire_departments",
+   "provider": "NERIS (operated by UL Research Institutes’ Fire Safety Research Institute, with USFA)",
+   "format": "REST API / ArcGIS FeatureServer (also GeoPackage snapshot in S3)",
+   "vintage": "2026",
+   "links": [
+    "https://neris.fsri.org/blog/a-new-national-data-resource-for-the-fire-service",
+    "https://cdn.arcgis.com/home/item.html?id=0ac459746be44023a1b33ba00bb5f628&sublayer=1"
+   ],
+   "feeds": [],
+   "sizeBytes": 15495168,
+   "governanceSource": "https://neris.fsri.org/terms-of-use",
+   "geometryType": "Point, Polygon",
+   "crs": 3857,
+   "partitioning": "4 layers/tables in live ArcGIS FeatureServer (0: Department, 1: Station, 2: DepartmentJurisdiction, 3: Unit); S3 snapshot SingleStructure/raw/06_NERIS/neris_stations.gpkg is 1 file",
+   "sourcePath": "https://services5.arcgis.com/lPbcyJOcoLyZmvo6/arcgis/rest/services/NERIS%20Public%20Fire%20Departments/FeatureServer",
+   "updateFrequency": "Daily (live service)",
+   "notes": "Live ArcGIS REST returnCountOnly queries on 2026-12-17 returned 410,217 total records across the 4 service layers/tables: Layer 0 'Department' (Point, 30,756 features, 47 fields), Layer 1 'Station' (Point, 66,236 features, 12 fields — the layer queried by Module 06), Layer 2 'DepartmentJurisdiction' (Polygon, 24,717 features, 10 fields), and Table 3 'Unit' (non-spatial, 288,508 rows, 11 fields); union of field names across all 4 layers is 58, and spatial layers use EPSG:3857 (wkid 102100). A static snapshot of Layer 1 is also stored in S3 at SingleStructure/raw/06_NERIS/neris_stations.gpkg (sizeBytes=15,495,168, files=1; live REST service itself has no byte/file size), containing 64,792 Point features in EPSG:4326 with 12 attributes where full scan verified 'neris_id' and 'OBJECTID' are 100% unique (export_date 2026-07-28; live service export_date 2026-12-16).",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_fire_incidents",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 733722874,
+   "attributes": 432,
+   "size": "177 GB",
+   "files": 12,
+   "granularity": "Point",
+   "keyFields": [
+    "STATE",
+    "FDID",
+    "INC_DATE",
+    "INC_NO",
+    "EXP_NO"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "nfirs",
+   "name": "National Fire Incident Reporting System (NFIRS)",
+   "table": "raw_fire_incidents.nfirs",
+   "provider": "U.S. Fire Administration / FEMA",
+   "format": "GeoPackage",
+   "vintage": "2014-2025",
+   "links": [
+    "https://www.usfa.fema.gov/data-insights/nfirs/data/",
+    "https://www.fema.gov/about/openfema/data-sets/fema-usfa-nfirs-annual-data"
+   ],
+   "feeds": [
+    "Lc"
+   ],
+   "sizeBytes": 177235615744,
+   "governanceSource": "https://www.fema.gov/about/openfema/terms-conditions",
+   "geometryType": "Point",
+   "crs": 4326,
+   "partitioning": "per year (12 files): nfirs_pdr_<2014..2025>.gpkg, each containing 19 relational tables/layers",
+   "sourcePath": "raw/NFIRS/",
+   "updateFrequency": "Static (legacy annual release; sunset after 2025)",
+   "notes": "Full OGR metadata scan of all 12 GeoPackages (2014-2025) summed 733,722,874 rows across all 19 tables per file: incidentaddress (Point, EPSG:4326, 22 cols) = 341,295,514; basicincident = 341,295,438 (42 cols); ems = 18,878,574; basicaid = 16,618,188; fireincident = 7,074,958 (81 cols); causes = 5,016,699; wildlands = 856,187; arson = 779,774; fdheader = 459,450; ffcasualty = 337,922; arsonagencyreferal = 279,620; hazmat = 153,454; hazmatequipinvolved = 153,454; hazmobprop = 153,454; hazchem = 129,574; civiliancasualty = 117,448; codelookup = 79,448; arsonjuvsub = 31,673; ffequipfail = 12,045. Only 'incidentaddress' has Point geometry; the other 18 tables are non-spatial. Union of uppercased non-geometry column names across all 19 tables is 432 (per-table range 3 to 81). Full scan of 2024 'fireincident' (586,715 rows) verified composite key (STATE, FDID, INC_DATE, INC_NO, EXP_NO) is 100% unique; child tables (casualties, hazmat, equipment) add sequence numbers (SEQ_NUMBER/FF_SEQ_NO). SingleStructure/raw/04_NFIRS/ holds a separate 12-file copy (179,244,756,992 B; 2018 INC_DATE zero-padded). NFIRS was retired in Jan 2026 in favor of NERIS.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_property",
+   "access": "Licensed delivery, method TBD",
+   "governance": "Licensed, terms TBD",
+   "records": null,
+   "attributes": null,
+   "size": null,
+   "files": null,
+   "granularity": null,
+   "keyFields": [],
+   "builtFrom": [],
+   "status": null,
+   "id": "cotality",
+   "name": "Cotality property data",
+   "table": "raw_property.cotality",
+   "provider": "Cotality (formerly CoreLogic)",
+   "format": null,
+   "vintage": "Not delivered yet",
+   "links": [
+    "https://www.cotality.com/",
+    "https://www.cotality.com/data-library"
+   ],
+   "feeds": [],
+   "geometryType": null,
+   "crs": null,
+   "partitioning": null,
+   "sourcePath": null,
+   "updateFrequency": null,
+   "notes": null,
+   "governanceSource": null,
+   "sizeBytes": null,
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_property",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 2287895,
+   "attributes": 17,
+   "size": "95 MB",
+   "files": 3,
+   "granularity": "Tabular (no geometry)",
+   "keyFields": [
+    "tract",
+    "FIPS code",
+    "FIPS",
+    "year",
+    "Year"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "fhfa",
+   "name": "FHFA House Price Index (HPI)",
+   "table": "raw_property.fhfa",
+   "provider": "Federal Housing Finance Agency",
+   "format": "CSV, Excel",
+   "vintage": "1975-2025",
+   "links": [
+    "https://www.fhfa.gov/data/hpi/datasets",
+    "https://www.fhfa.gov/fhfa-house-price-index"
+   ],
+   "feeds": [
+    "Eb",
+    "Lp"
+   ],
+   "sizeBytes": 95384633,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": null,
+   "crs": null,
+   "partitioning": "by geography level (3 files): hpi_at_tract.csv, hpi_at_county.xlsx, hpi_at_state.xlsx",
+   "sourcePath": "raw/FHFA/",
+   "updateFrequency": "Annual",
+   "notes": "Full scan across all 3 files summed 2,287,895 data rows: hpi_at_tract.csv = 2,179,042 rows (7 cols, 1975-2025), hpi_at_county.xlsx = 106,252 data rows after skipping 4 title/note rows + 1 header row (8 cols, 1975-2025), and hpi_at_state.xlsx = 2,601 data rows after skipping 4 title/note rows + 1 header row (8 cols, 1975-2025, 50 states + DC; Puerto Rico and territories absent). Union of column names is 17 because CSV uses snake_case ('tract', 'year', 'hpi') while Excel uses title case ('FIPS code'/'FIPS', 'Year', 'HPI'). Full scan verified (geography ID, year) is 100% unique with 0 duplicates in every file. Missing index values in county/tract files are null or period-coded ('.') in raw FHFA releases. Identical copies also exist in SingleStructure/raw/FHFA/. FHFA requests attribution 'Source: FHFA HPI®'.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_property",
+   "access": "Web download",
+   "governance": "Open licence (CC BY-NC 4.0; ODbL 1.0 for OSM/Microsoft polygons)",
+   "records": 215193696,
+   "attributes": 3,
+   "size": "39 GB",
+   "files": 107,
+   "granularity": "Point",
+   "keyFields": [
+    "id",
+    "building_id"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "gba",
+   "name": "GlobalBuildingAtlas (GBA)",
+   "table": "raw_property.gba",
+   "provider": "Technical University of Munich / zhu-xlab",
+   "format": "GeoJSON",
+   "vintage": "2019 imagery",
+   "links": [
+    "https://github.com/zhu-xlab/GlobalBuildingAtlas",
+    "https://doi.org/10.5194/essd-17-6647-2025"
+   ],
+   "feeds": [
+    "Eb"
+   ],
+   "sizeBytes": 38888207709,
+   "governanceSource": "https://tubvsig-so2sat-vm1.srv.mwn.de/terms_of_use.html",
+   "geometryType": "Point",
+   "crs": 4326,
+   "partitioning": "per 5x5-degree lon/lat tile (107 files): <e|w><lon>_<n|s><lat>_<e|w><lon>_<n|s><lat>.geojson",
+   "sourcePath": "SingleStructure/raw/05_GBA/",
+   "updateFrequency": "Static",
+   "notes": "Stored under SingleStructure/raw/05_GBA/ (exported via Google Earth Engine from 'projects/sat-io/open-datasets/GLOBAL_BUILDING_ATLAS' as building centroids with rounded coordinates and height). Full streaming scan of all 107 GeoJSON tiles counted 215,193,696 Point features in EPSG:4326. OGR exposes 3 fields ('id', 'building_id', 'height': 2 inside GeoJSON 'properties' plus feature-level 'id'). Sample scan of 5 tiles (1,117,010 features) found 'building_id' is NOT unique (20,816 within-tile duplicates and 26,308 cross-tile duplicates), and GEE 'id' ('00000000000000000000'...) resets to zero in each tile, so only (tile_filename, id) is unique. yearRange=null because no date or year attribute is stored in the GeoJSON files (TUM GlobalBuildingAtlas v1.0 derives from ~2019 PlanetScope imagery and multi-vintage footprints). Per SingleStructure README, 3 Hawaii/Puerto Rico tiles are missing from this staged export.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_property",
+   "access": "Web download",
+   "governance": "Licensed with specific terms",
+   "records": 979942525,
+   "attributes": 45,
+   "size": "73 GB",
+   "files": 335,
+   "granularity": "Point, Polygon",
+   "keyFields": [
+    "building_lid",
+    "parcel_lid"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "lightbox",
+   "name": "LightBox parcel and building data",
+   "table": "raw_property.lightbox",
+   "provider": "LightBox",
+   "format": "Parquet, GeoParquet",
+   "vintage": "2023-2025",
+   "links": [
+    "https://www.lightboxre.com/product/smartparcels",
+    "https://www.lightboxre.com/data/building-footprints"
+   ],
+   "feeds": [
+    "Eb",
+    "Lp"
+   ],
+   "sizeBytes": 73094110830,
+   "governanceSource": "https://www.lightboxre.com/terms-of-use",
+   "geometryType": "Point, Polygon",
+   "crs": 4326,
+   "partitioning": "6 product subfolders split per state/territory USPS code: building_attributes/ (55 files, <ST>_building_attributes.parquet), building_centroid/ (56, <ST>_building_centroid.parquet), building_polygon/ (56, <ST>_building_polygon.parquet), imputation_inputs/ (56, <ST>_imprv_predictors.parquet), parcel_centroid/ (56, <ST>_parcel_centroid.parquet), parcel_polygon/ (56, <ST>_parcel_polygon.parquet)",
+   "sourcePath": "raw/LightBox/",
+   "updateFrequency": "Periodic commercial releases (2025 snapshot stored)",
+   "notes": "Footer scan of all 335 Parquet files in raw/LightBox/ summed 979,942,525 rows across 6 related tables of the 2025 LightBox release (not independent additive entities): building_attributes = 102,833,878 rows (55 files, AS absent, 20 non-geometry cols, MultiPolygon); building_centroid = 182,452,035 (56 files, 15 cols, Point); building_polygon = 182,452,035 (56 files, 11 cols, MultiPolygon); imputation_inputs = 145,382,169 (56 files, AS_imprv_predictors.parquet has 0 rows, 22 cols, plain Parquet); parcel_centroid = 217,403,771 (56 files, 15 cols, Point); parcel_polygon = 149,418,637 (56 files, 10 cols, MultiPolygon). Union of non-geometry column names is 45 (excluding 'geometry' and GeoParquet 'bbox'; per-product range 10-22). Sample full-state scan (Delaware) verified 'building_lid' is 100% unique in building_attributes (286,189/286,189) and 'parcel_lid' is 100% unique in imputation_inputs (440,368/440,368) and parcel_polygon (441,067/441,067), whereas building_centroid, building_polygon, and parcel_centroid represent many-to-many building-parcel intersections where (building_lid, parcel_lid) is the composite link. Assessment 'tax_year'/'yr_mrkt_val' spans 2023-2025 snapshot (building 'yr_blt' historical construction years go back to 1658+). SingleStructure/raw/LightBox/ holds an additional 321 derived files (120.13 GB) with imputed values joined.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_property",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 915580,
+   "attributes": 43,
+   "size": "504 MB",
+   "files": 1,
+   "granularity": "Polygon",
+   "keyFields": [
+    "OBJECTID",
+    "PARCELID",
+    "PropertyID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "mt-cadastral",
+   "name": "Montana Cadastral",
+   "table": "raw_property.mt_cadastral",
+   "provider": "Montana State Library / Montana Department of Revenue",
+   "format": "File Geodatabase (ZIP archive)",
+   "vintage": "2025",
+   "links": [
+    "https://prod-msl.mt.gov/geoinfo/msdi/cadastral/"
+   ],
+   "feeds": [
+    "Eb",
+    "Lp"
+   ],
+   "sizeBytes": 503872785,
+   "governanceSource": "https://svc.mt.gov/msl/cadastral/?dlg=Disclaimer&page=Data-Sources",
+   "geometryType": "Polygon",
+   "crs": 6514,
+   "partitioning": "none; single ZIP archive Cadastral20251231.zip containing Montana_Parcels_20251231.gdb (73 internal archive entries, 1 layer OwnerParcel_20251231)",
+   "sourcePath": "raw/MT_cadastral/Cadastral20251231.zip",
+   "updateFrequency": "Monthly",
+   "notes": "43 attribute fields (excluding 'Shape' MultiPolygon geometry in EPSG:6514 NAD83(2011) / Montana). Full scan of all 915,580 rows in OwnerParcel_20251231 found 'TaxYear' is 2025 throughout (snapshot date 2025-12-31), internal feature OID is unique, whereas neither 'PARCELID' (884,250 distinct) nor 'PropertyID' (880,123 distinct) is unique on its own due to multi-owner/condo/cotenant records sharing a parcel.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_property",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 41145190,
+   "attributes": 34,
+   "size": "11 GB",
+   "files": 32,
+   "granularity": "Point",
+   "keyFields": [
+    "bid"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "nsi",
+   "name": "National Structure Inventory (NSI) 2022",
+   "table": "raw_property.nsi",
+   "provider": "U.S. Army Corps of Engineers",
+   "format": "GeoPackage, CSV",
+   "vintage": "2022",
+   "links": [
+    "https://www.hec.usace.army.mil/confluence/nsi/technicalreferences/2022/technical-documentation",
+    "https://www.hec.usace.army.mil/fwlink/?linkid=nsi-download-tool"
+   ],
+   "feeds": [],
+   "sizeBytes": 11224092823,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Point",
+   "crs": 4326,
+   "partitioning": "per state FIPS for 31 states (nsi_2022_<FIPS>.gpkg) plus 1 QA CSV file nsi_missingness_summary_MO.csv",
+   "sourcePath": "raw/NSI/",
+   "updateFrequency": "Irregular / anticipated annual (2022 vintage)",
+   "notes": "Partial national staging (not read by the current WUI pipeline): only 31 state GeoPackages are present in raw/NSI/ (missing 20 states including CA, FL, GA, MI, MN, MO, NC, NJ, NY, OH, OR, PA, SC, TN, TX, VA, WA, WI, plus DC and all territories). Full OGR metadata scan summed 41,145,187 Point features across the 31 GeoPackages (layer 'nsi', 29 non-geometry fields, EPSG:4326) plus 3 summary rows in nsi_missingness_summary_MO.csv (5 cols) = 41,145,190 total rows and 34 union columns (29 attributes if excluding the QA CSV). Sample full scan of nsi_2022_02.gpkg (Alaska, 278,503 rows) found only 264,662 distinct 'bid' values ('bid' is NOT strictly unique within a state file; GeoPackage 'fid' is unique per file). Dataset vintage is 2022 (in AK sample, med_yr_blt spans 1945-2017).",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_property",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 135321228,
+   "attributes": 36,
+   "size": "23 GB",
+   "files": 56,
+   "granularity": "Polygon",
+   "keyFields": [
+    "BUILD_ID",
+    "UUID",
+    "OBJECTID",
+    "GlobalID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "structures-type",
+   "name": "USA Structures (structure type)",
+   "table": "raw_property.structures_type",
+   "provider": "FEMA / Oak Ridge National Laboratory",
+   "format": "GeoParquet",
+   "vintage": "2008-2021",
+   "links": [
+    "https://gis-fema.hub.arcgis.com/pages/usa-structures",
+    "https://gis-fema.hub.arcgis.com/pages/usa-structures-data"
+   ],
+   "feeds": [
+    "Imp"
+   ],
+   "sizeBytes": 23200646922,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Polygon",
+   "crs": 4326,
+   "partitioning": "per state/territory (56 files): usa_structures_<FIPS>_<ST>.parquet covering 50 states, DC, and 5 territories",
+   "sourcePath": "raw/Structures_type/",
+   "updateFrequency": "Irregular / periodic state updates",
+   "notes": "Footer scan of all 56 GeoParquet files summed 135,321,228 rows with 36 consistent non-geometry attributes (excluding 'geometry' and GeoParquet 'bbox'). GeoParquet metadata stores CRS as OGC:CRS84 (WGS84 lon/lat axis order, equivalent to EPSG:4326). Full-state sample scans of AK (298,487 rows), DE (383,131 rows), and AS (13,412 rows) verified 'BUILD_ID', 'UUID', and 'GlobalID' are 100% unique and non-null within each state ('OBJECTID' is per-state service OID). Sampled 'IMAGE_DATE'/'PROD_DATE' timestamps span 2008-2021 (downloaded from FEMA USA Structures service in Sep 2026; not read by the current WUI pipeline).",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_people",
+   "access": "Web download",
+   "governance": "Unknown",
+   "records": 6285,
+   "attributes": 15,
+   "size": "862 KB",
+   "files": 2,
+   "granularity": "Tabular (no geometry)",
+   "keyFields": [
+    "GEOID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "bric",
+   "name": "Baseline Resilience Indicators for Communities (BRIC)",
+   "table": "raw_people.bric",
+   "provider": "University of South Carolina",
+   "format": "Excel",
+   "vintage": "2015-2020",
+   "links": [
+    "https://sc.edu/study/colleges_schools/artsandsciences/centers_and_institutes/hvri/data_and_resources/bric/",
+    "https://sc.edu/study/colleges_schools/artsandsciences/centers_and_institutes/hvri/data_and_resources/bric/bric_data/index.php"
+   ],
+   "feeds": [
+    "CRF"
+   ],
+   "sizeBytes": 861526,
+   "governanceSource": null,
+   "geometryType": null,
+   "crs": null,
+   "partitioning": "per release year (2 files): 2015/bric2015_fips2019_nov_20.xlsx and 2020/bric2020_us_forweb.xlsx",
+   "sourcePath": "raw/BRIC/",
+   "updateFrequency": "Every 5 years (2010, 2015, 2020 releases)",
+   "notes": "records=6,285 sums the county data rows across both workbooks: 3,142 counties in 2015 sheet 'Resil2015' (11 columns) + 3,143 counties in 2020 sheet 'Resil2020' (11 columns); the 2020 workbook also has a 'Data Dictionary' sheet with 12 metadata rows (6,297 total non-header rows if included). Union of column headers across the two data sheets is 15 because 4 headers differ in spelling/year ('County Name' vs 'County', 'COMM CAPITL' vs 'COMM CAPITAL', 'ENVIRONMNT' vs 'ENVIRONMENT', 'TOT RESIL2015' vs 'TOT RESIL2020'). Full scan verified 5-character county 'GEOID' is 100% unique within each release (unique across both files when paired with release year; Puerto Rico and territories are not in BRIC). SingleStructure/raw/03_BRIC/ also holds a copy of bric2020 plus FEMA CRCI tract files for Puerto Rico. USC HVRI publishes the Excel files at https://sc.edu/study/colleges_schools/artsandsciences/centers_and_institutes/hvri/data_and_resources/bric/ without a published license or terms-of-use statement (governanceType='Unknown', governanceSource=null).",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_people",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 12400767,
+   "attributes": 161,
+   "size": "12 GB",
+   "files": 979,
+   "granularity": "Polygon",
+   "keyFields": [
+    "geoid_bg",
+    "geoid_block",
+    "geoid_county"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "census",
+   "name": "Census ACS and TIGER/Line",
+   "table": "raw_people.census",
+   "provider": "U.S. Census Bureau",
+   "format": "Parquet, GeoParquet",
+   "vintage": "2013-2025",
+   "links": [
+    "https://www.census.gov/data/developers/data-sets/acs-5year.html",
+    "https://www.census.gov/programs-surveys/acs/technical-documentation.html",
+    "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/tiger-geo-line.html"
+   ],
+   "feeds": [
+    "Ep",
+    "CRF",
+    "Geo"
+   ],
+   "sizeBytes": 11527601101,
+   "governanceSource": "https://www.census.gov/data/developers/about/terms-of-service.html",
+   "geometryType": "Polygon",
+   "crs": 4326,
+   "partitioning": "split by source (acs/ 750 plain Parquet files, tiger/ 229 GeoParquet + land-area Parquet files), vintage year, geography level (nation, county, blockgroup, block), table name (bric, bric_medians, adi, population), and 2-digit state FIPS",
+   "sourcePath": "raw/Census/",
+   "updateFrequency": "Annual",
+   "notes": "Footer scan of all 979 Parquet files summed 12,400,767 rows and 161 distinct non-geometry columns (excluding 'geometry' and GeoParquet 'bbox'; per-file non-geometry column count ranges from 2 to 125). Breakdown: (1) acs/acs_acs5/ holds 2013-2024 blockgroup 'bric' (52 state+DC+PR files/yr, 125 cols, 220,333-242,336 rows/yr), 2015 & 2020 county 'bric' (52 files/yr, 125 cols, 3,220-3,221 rows/yr), 2013-2024 nation 'bric_medians' (1 file/yr, 5 cols, 1 row/yr), plus 2020-2024 blockgroup 'adi' (61 cols) and 'population' (10 cols) which currently contain ONLY 1 state file each (08.parquet Colorado, 4,058 rows/yr — remaining 51 states not yet cached in raw/Census/acs/); (2) tiger/ holds GeoParquet boundaries in EPSG:4326 for 2019, 2020, 2024 blockgroups (56 state files + 1 national *_us_aland.parquet tabular summary each, doubling raw row sums to 441,480 / 485,494 / 485,496), 2020 counties (tiger_2020_county_us.parquet + *_aland.parquet = 6,468 rows), and 2025 blocks (56 state files = 8,180,866 blocks). GEOID keys verified 100% unique per state/vintage table on sample scan. SingleStructure/raw/01_CENSUS/ and 02_ADI/ hold separate 2024 GeoPackage/CSV/Parquet extracts. Note on targetSchema: 'raw_people' fits ACS attributes, while TIGER boundary tables could be loaded into 'ref_geography'.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_people",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 42,
+   "attributes": 4,
+   "size": "2 KB",
+   "files": 2,
+   "granularity": "Tabular (no geometry)",
+   "keyFields": [
+    "year"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "vsl",
+   "name": "Value of Statistical Life (VSL) series",
+   "table": "raw_people.vsl",
+   "provider": "Internal series; upstream source not identified",
+   "format": "CSV",
+   "vintage": "2014-2034",
+   "links": [
+    "https://www.epa.gov/environmental-economics/mortality-risk-valuation"
+   ],
+   "feeds": [
+    "Lc",
+    "Ep"
+   ],
+   "sizeBytes": 2199,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": null,
+   "crs": null,
+   "partitioning": "2 files in SingleStructure/raw/09_Annual_Loss/: VSL.csv and vsl_smoothed.csv",
+   "sourcePath": "SingleStructure/raw/09_Annual_Loss/",
+   "updateFrequency": "Annual",
+   "notes": "Stored under SingleStructure/raw/09_Annual_Loss/ (in fire-risk-wui main, the 2014-2025 smoothed central values are embedded directly in config/parameters/casualty_loss.json). VSL.csv (1,132 B, 21 rows) holds HHS ASPE low/central/high adult VSL estimates for 2014-2034 formatted as strings like '$13.4 million'; vsl_smoothed.csv (1,067 B, 21 rows) holds an internally smoothed/interpolated version of the same 2014-2034 series (42 total rows across both files, 21 years per file, 4 identical columns: year, adult_vsl_low, adult_vsl_central, adult_vsl_high). Full scan verified 'year' is 100% unique within each file.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_hazard",
+   "access": "Web download",
+   "governance": "Open licence (CC BY 4.0)",
+   "records": null,
+   "attributes": 10,
+   "size": "44 GB",
+   "files": 192,
+   "granularity": "Raster",
+   "keyFields": [],
+   "builtFrom": [],
+   "status": null,
+   "id": "fwi",
+   "name": "Fire Weather Index (FWI) grids",
+   "table": "raw_hazard.fwi",
+   "provider": "Derived from ECMWF ERA5-Land",
+   "format": "NetCDF",
+   "vintage": "2010-2025",
+   "links": [
+    "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=documentation"
+   ],
+   "feeds": [
+    "WEI"
+   ],
+   "sizeBytes": 44403144096,
+   "governanceSource": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land",
+   "geometryType": "Raster",
+   "crs": null,
+   "partitioning": "per year and month (192 files): 04_fwi_conus_era5l_<YYYY>_<MM>.nc for 2010_01 through 2025_12",
+   "sourcePath": "raw/FWI/",
+   "updateFrequency": "Static (derived from ERA5-Land daily reanalysis)",
+   "notes": "records=null because data are gridded NetCDF rasters: each monthly file covers a 301 (latitude: 22.0 to 52.0 deg N at 0.1 deg) x 631 (longitude: -128.0 to -65.0 deg E at 0.1 deg) CONUS grid x daily time steps (28 to 31 days/month; 5,844 total daily steps from 2010-01-01 to 2025-12-31). attributes=10 counts the 10 float32 data variables ('ffmc', 'dmc', 'dc', 'isi', 'bui', 'fwi', 'tas_noon', 'hurs_noon', 'wind_noon', 'pr_daily'), plus 4 coordinates ('time', 'latitude', 'longitude', scalar 'number'). crs=null because no CRS/grid_mapping attribute is stored in the NetCDF headers (coordinates are regular 0.1-deg geographic lon/lat from ECMWF ERA5-Land, equivalent to WGS84 / EPSG:4326).",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_hazard",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 8892608,
+   "attributes": 87,
+   "size": "60 GB",
+   "files": 622,
+   "granularity": "Polygon, Raster",
+   "keyFields": [
+    "Event_ID",
+    "VALUE"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "landfire",
+   "name": "LANDFIRE fuels, vegetation and events",
+   "table": "raw_hazard.landfire",
+   "provider": "U.S. Geological Survey / USDA Forest Service",
+   "format": "GeoTIFF, File Geodatabase, Shapefile, CSV, XML, TXT",
+   "vintage": "1999-2025",
+   "links": [
+    "https://landfire.gov/data/lf2025",
+    "https://landfire.gov/fuel/fbfm40",
+    "https://landfire.gov/node/5956"
+   ],
+   "feeds": [],
+   "sizeBytes": 60361322633,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Polygon, Raster",
+   "crs": null,
+   "partitioning": "15 CONUS raster product folders LF<2016,2022,2023,2024,2025>_<FBFM40,FVC,FVH>_CONUS/ (25 files each = 375 files) plus LF_Public_Events_1999_2024/ containing two File Geodatabases (247 files)",
+   "sourcePath": "raw/landfire/",
+   "updateFrequency": "Annual",
+   "notes": "Mixed raster + vector/tabular folder (not read by the current WUI pipeline). Rasters (pixels not counted in records): 15 single-band Int16 GeoTIFFs (30 m, nodata=32767, EPSG:5070), sized 154,208 x 97,284 px for LF2016 (3 rasters) and 156,335 x 101,538 px for LF2022-LF2025 (12 rasters). Vector/tabular records sum to 8,892,608 across all files in the folder (or 4,282,362 excluding the nested superseded 1999-2023 GDB): 15 CSV value-attribute tables = 885 rows (10 distinct cols); 30 Spatial_Metadata seamline/tile shapefiles (conus_0k.shp, conus_90k.shp) = 2,010 Polygon features; LF_Public_Events_1999_2024 GDB (extracted directly into LF_Public_Events_1999_2024/ without a .gdb folder suffix!) = 4,279,467 rows across 15 layers; plus nested LF_Public_Events_1999_2023.gdb = 4,610,246 rows across 19 layers. Union of non-geometry vector/CSV columns is 87. crs=null because Public Events GDB layers span EPSG:5070 (CONUS/PR), EPSG:3338 (AK), EPSG:32655 (Guam/CNMI), EPSG:32654 (FSM), EPSG:32653 (Palau), and ESRI:102007 (HI). Years 2017-2021 are absent from the raster folders.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_hazard",
+   "access": "ArcGIS vector tiles / REST",
+   "governance": "Unknown",
+   "records": 21594111,
+   "attributes": 3,
+   "size": "7 GB",
+   "files": 70,
+   "granularity": "Polygon",
+   "keyFields": [
+    "OBJECTID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "wui",
+   "name": "USA Wildlands and WUI Vector Tiles V2",
+   "table": "raw_hazard.wui",
+   "provider": "FEMA GeoPlatform (FEMA Hub)",
+   "format": "File Geodatabase",
+   "vintage": "2025",
+   "links": [
+    "https://gis-fema.hub.arcgis.com/pages/wui-awareness",
+    "https://gis-fema.hub.arcgis.com/maps/0ed92aa65c704bf5899eb86cbf9ff21d/about",
+    "https://usfs.maps.arcgis.com/home/item.html?id=454bddfa18784660a472685ac7965881"
+   ],
+   "feeds": [
+    "WEI",
+    "Lc"
+   ],
+   "sizeBytes": 6645648673,
+   "governanceSource": null,
+   "geometryType": "Polygon",
+   "crs": 3857,
+   "partitioning": "single File Geodatabase raw/WUI/wui_datasets.gdb with 3 polygon layers: Ignition_zone, Ember_zone, wildlands",
+   "sourcePath": "raw/WUI/wui_datasets.gdb",
+   "updateFrequency": null,
+   "notes": "Full OGR metadata scan of wui_datasets.gdb summed 21,594,111 MultiPolygon features in EPSG:3857 across 3 layers: Ignition_zone = 17,244,618 features (2 non-geometry fields: Shape_Length, Shape_Area), Ember_zone = 4,302,486 features (2 fields: Shape_Length, Shape_Area), and wildlands = 47,007 features (3 fields: Area_SqM, Shape_Length, Shape_Area); union of non-geometry fields is 3 (plus internal GDB feature ID OBJECTID per layer; no global cross-layer ID). Published on ArcGIS Online under FEMA_HUB item 0ed92aa65c704bf5899eb86cbf9ff21d ('This data is up to date as of 2025', GDB XML CreaDate 2025-09-17), where licenseInfo is blank ('No License Provided') and no update cadence is stated (governanceType='Unknown', governanceSource=null, updateFrequency=null).",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "raw_hazard",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": null,
+   "attributes": 1,
+   "size": "179 MB",
+   "files": 197,
+   "granularity": "Raster",
+   "keyFields": [],
+   "builtFrom": [],
+   "status": null,
+   "id": "whp",
+   "name": "Wildfire Hazard Potential (WHP) 2023",
+   "table": "raw_hazard.whp",
+   "provider": "USDA Forest Service",
+   "format": "File Geodatabase (raster)",
+   "vintage": "2020-2023",
+   "links": [
+    "https://www.fs.usda.gov/rds/archive/catalog/RDS-2015-0047-4",
+    "https://www.fs.usda.gov/rds/archive/products/RDS-2015-0047-4/_metadata_RDS-2015-0047-4.html"
+   ],
+   "feeds": [
+    "WEI"
+   ],
+   "sizeBytes": 179455972,
+   "governanceSource": "https://www.fs.usda.gov/rds/archive/catalog/RDS-2015-0047-4",
+   "geometryType": "Raster",
+   "crs": null,
+   "partitioning": "single File Geodatabase raw/WHP/whp2023.gdb containing 6 regional raster layers: whp2023_{cnt,cls}_{conus,ak,hi}",
+   "sourcePath": "raw/WHP/whp2023.gdb",
+   "updateFrequency": "Irregular (multi-year editions: 2014, 2018, 2020, 2023)",
+   "notes": "records=null because whp2023.gdb contains 6 single-band 270 m raster datasets (no vector tables): whp2023_cnt_conus (Int32) and whp2023_cls_conus (Byte) at 17,372 x 11,283 px in EPSG:5070; whp2023_cnt_ak (Int32) and whp2023_cls_ak (Byte) at 13,846 x 7,430 px in EPSG:3338; whp2023_cnt_hi (Int32) and whp2023_cls_hi (Byte) at 2,266 x 1,401 px in ESRI:102007 (pipeline prep/wei currently reads only the 2 CONUS rasters). attributes=1 reflects 1 raster band per subdataset (continuous WHP index or 5-class WHP category). crs=null because the 6 rasters span three different projections (EPSG:5070, EPSG:3338, and non-EPSG ESRI:102007). Version 2023 (updated July 2024) represents end-of-2020 LANDFIRE 2020 fuels and 1992-2020 fire occurrence.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "ref_geography",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 10,
+   "attributes": 13,
+   "size": "23 MB",
+   "files": 1,
+   "granularity": "Polygon",
+   "keyFields": [
+    "GACCUnitID",
+    "GACCAbbreviation",
+    "OBJECTID",
+    "GlobalID"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "gacc",
+   "name": "Geographic Area Coordination Center boundaries",
+   "table": "ref_geography.gacc",
+   "provider": "Geographic Area Coordination Centers (NIFC)",
+   "format": "GeoJSON",
+   "vintage": "2026",
+   "links": [
+    "https://gacc.nifc.gov/index.html",
+    "https://data-nifc.opendata.arcgis.com/datasets/nifc::national-gacc-boundaries-public/explore"
+   ],
+   "feeds": [],
+   "sizeBytes": 23134998,
+   "governanceSource": "https://www.usa.gov/government-works",
+   "geometryType": "Polygon",
+   "crs": 4326,
+   "partitioning": "none; single file nifc_gacc_boundaries_conus.geojson",
+   "sourcePath": "raw/GACC/nifc_gacc_boundaries_conus.geojson",
+   "updateFrequency": "As needed",
+   "notes": "13 non-geometry properties across all 10 GACC features (includes Alaska 'AKCC' despite '_conus' in filename). Full scan verified 'GACCUnitID', 'GACCAbbreviation', 'OBJECTID', and 'GlobalID' are 100% unique (10/10); geometries are Polygon and MultiPolygon in EPSG:4326; 'DateCurrent' epoch ms spans Jan-Feb 2026. Not read by the current WUI pipeline.",
+   "columns": []
+  },
+  {
+   "layer": "Source",
+   "schema": "ref_geography",
+   "access": "Web download",
+   "governance": "Public domain / open data",
+   "records": 56,
+   "attributes": 9,
+   "size": "3 MB",
+   "files": 2,
+   "granularity": "Polygon",
+   "keyFields": [
+    "GEOID",
+    "STATEFP",
+    "STUSPS"
+   ],
+   "builtFrom": [],
+   "status": null,
+   "id": "states",
+   "name": "US State Boundaries",
+   "table": "ref_geography.states",
+   "provider": "U.S. Census Bureau",
+   "format": "GeoPackage, Shapefile (ZIP)",
+   "vintage": "2018",
+   "links": [
+    "https://www.census.gov/geographies/mapping-files/time-series/geo/carto-boundary-file.html",
+    "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/tiger-geo-line.html"
+   ],
+   "feeds": [
+    "Viz"
+   ],
+   "sizeBytes": 2559054,
+   "governanceSource": "https://www.census.gov/data/developers/about/terms-of-service.html",
+   "geometryType": "Polygon",
+   "crs": 4269,
+   "partitioning": "none; raw/States/ holds duplicate-format copies cb_2018_us_state_5m.gpkg and cb_2018_us_state_5m.zip",
+   "sourcePath": "raw/States/",
+   "updateFrequency": "Annual (2018 1:5m cartographic boundary vintage stored)",
+   "notes": "Both files hold the exact same 56 U.S. state, DC, and territory cartographic boundaries in EPSG:4269 (NAD83) with identical 9 non-geometry attributes (112 features if summing both format copies: cb_2018_us_state_5m.gpkg = 1,540,096 B MultiPolygon; cb_2018_us_state_5m.zip = 1,018,958 B zipped Shapefile). Full scan verified 'GEOID', 'STATEFP', and 'STUSPS' are 100% unique (56/56). No year column inside the table; '2018' reflects the Census GENZ2018 vintage.",
+   "columns": []
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_fire_frequency",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 104716,
+   "attributes": 10,
+   "size": "602 MB",
+   "files": 1,
+   "granularity": "Fire perimeter",
+   "keyFields": [
+    "fire_id"
+   ],
+   "builtFrom": [
+    "Interagency Fire Perimeter History (IFPH)",
+    "WFIGS Interagency Fire Perimeters",
+    "Monitoring Trends in Burn Severity (MTBS)"
+   ],
+   "status": "sealed",
+   "id": "prod-ff-perimeters-combined",
+   "name": "Combined wildfire perimeters",
+   "table": "prod_fire_frequency.perimeters_combined",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "GeoParquet",
+   "vintage": "v2026-11-04",
+   "links": [],
+   "feeds": [
+    "X",
+    "Lp"
+   ],
+   "sizeBytes": 601623842,
+   "governanceSource": null,
+   "geometryType": "Polygon, MultiPolygon, GeometryCollection",
+   "crs": 4326,
+   "partitioning": "none; single file perimeters_combined.parquet",
+   "sourcePath": "outputs/POC/fire_frequency-2026-11-04-05:54/perimeters_combined.parquet",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (fire_frequency-2026-11-04-05:54; isolated Alpha workspace also has fire_frequency-2026-11-23-15:52 with 104,653 rows). 10 data attributes (excluding WKB 'geometry' and GeoParquet 'bbox' struct; 12 total Parquet columns). Full scan of all 104,716 rows verified 'fire_id' is 100% unique with 0 nulls, 'fire_year' spans 1984-2025 ('ignition_date' 1984-02-05 to 2025-12-31), and WKB geometries comprise 64,835 Polygon, 39,874 MultiPolygon, and 7 GeometryCollection features in EPSG:4326 (database loader should promote/extract polygons for the 7 GeometryCollections if loading into a strict MULTIPOLYGON column).",
+   "columns": [
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "fire_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Unique deduplicated wildfire identifier formatted as <fire_year>-<n>",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "uid",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Harmonized source-record unique identifier prior to deduplication",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "source",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Authoritative perimeter source kept ('ifph', 'wfigs', or 'mtbs')",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "source_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Original fire/event identifier in the source dataset",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "irwin_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Normalized Integrated Reporting of Wildland-Fire Information (IRWIN) UUID where available",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "fire_year",
+     "data_type": "int16",
+     "unit": "year",
+     "null_code": "",
+     "description": "Wildfire calendar year (1984-2025)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "ignition_date",
+     "data_type": "timestamp[ns]",
+     "unit": "UTC timestamp (ns)",
+     "null_code": "null",
+     "description": "Wildfire ignition/discovery date where recorded",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "acres",
+     "data_type": "double",
+     "unit": "acres",
+     "null_code": "",
+     "description": "Wildfire perimeter area in acres",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "name",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Wildfire incident name",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "geometry",
+     "data_type": "binary",
+     "unit": "degrees (EPSG:4326)",
+     "null_code": "",
+     "description": "WKB wildfire perimeter geometry (Polygon, MultiPolygon, or GeometryCollection) in EPSG:4326",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character FIPS code of assigned primary state/territory",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-perimeters-combined",
+     "column": "bbox",
+     "data_type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+     "unit": "degrees (EPSG:4326)",
+     "null_code": "",
+     "description": "GeoParquet 1.1 covering bounding-box struct (xmin, ymin, xmax, ymax)",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_fire_frequency",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 85012,
+   "attributes": 4,
+   "size": "239 KB",
+   "files": 1,
+   "granularity": "Block group x year",
+   "keyFields": [
+    "geoid_bg",
+    "year"
+   ],
+   "builtFrom": [
+    "Combined wildfire perimeters",
+    "Census ACS and TIGER/Line"
+   ],
+   "status": "sealed",
+   "id": "prod-ff-fires-blockgroup-year",
+   "name": "Fires per block group and year",
+   "table": "prod_fire_frequency.fires_blockgroup_year",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "Parquet",
+   "vintage": "v2026-11-04",
+   "links": [],
+   "feeds": [
+    "X"
+   ],
+   "sizeBytes": 238993,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "none; single file fires_blockgroup_year.parquet",
+   "sourcePath": "outputs/POC/fire_frequency-2026-11-04-05:54/fires_blockgroup_year.parquet",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (fire_frequency-2026-11-04-05:54). Sparse table containing only (block group, fire year) pairs with at least one wildfire perimeter within 804.672 m (0.5 mile). Full scan of all 85,012 rows verified composite key ('geoid_bg', 'year') is 100% unique with 0 nulls, spanning years 1984-2025 on 2024 TIGER block groups.",
+   "columns": [
+    {
+     "dataset_id": "prod-ff-fires-blockgroup-year",
+     "column": "geoid_bg",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "12-character 2024 Census block group GEOID",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-ff-fires-blockgroup-year",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-fires-blockgroup-year",
+     "column": "year",
+     "data_type": "int16",
+     "unit": "year",
+     "null_code": "",
+     "description": "Wildfire calendar year (1984-2025)",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-ff-fires-blockgroup-year",
+     "column": "n_fires",
+     "data_type": "int32",
+     "unit": "count",
+     "null_code": "",
+     "description": "Number of distinct combined wildfires in that year within 804.672 m (0.5 mile) of the block group (Eq. F4, >= 1)",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_fire_frequency",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 242097,
+   "attributes": 4,
+   "size": "1 MB",
+   "files": 1,
+   "granularity": "Census block group",
+   "keyFields": [
+    "geoid_bg"
+   ],
+   "builtFrom": [
+    "Combined wildfire perimeters",
+    "Census ACS and TIGER/Line"
+   ],
+   "status": "sealed",
+   "id": "prod-ff-frequency-blockgroup",
+   "name": "WUI fire frequency by block group",
+   "table": "prod_fire_frequency.frequency_blockgroup",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "Parquet",
+   "vintage": "v2026-11-04",
+   "links": [],
+   "feeds": [
+    "X"
+   ],
+   "sizeBytes": 1001565,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "none; single file fire_frequency_blockgroup.parquet",
+   "sourcePath": "outputs/POC/fire_frequency-2026-11-04-05:54/fire_frequency_blockgroup.parquet",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (fire_frequency-2026-11-04-05:54). Full scan of all 242,097 rows verified 'geoid_bg' is 100% unique with 0 nulls across all non-water 2024 TIGER block groups (50 states, DC, and 5 territories). No explicit year column in table; rates aggregate the 42-year 1984-2025 fire record.",
+   "columns": [
+    {
+     "dataset_id": "prod-ff-frequency-blockgroup",
+     "column": "geoid_bg",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "12-character 2024 Census block group GEOID",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-ff-frequency-blockgroup",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-frequency-blockgroup",
+     "column": "n_fires",
+     "data_type": "int32",
+     "unit": "count",
+     "null_code": "",
+     "description": "Total distinct wildfires of 1984-2025 within 804.672 m (0.5 mile) of the block group (Eq. F2; 0 where none)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-frequency-blockgroup",
+     "column": "fires_per_year",
+     "data_type": "double",
+     "unit": "fires/year",
+     "null_code": "",
+     "description": "Annualized wildfire frequency n_fires / 42 over 1984-2025 (Eq. F3)",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_fire_frequency",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 7942071,
+   "attributes": 4,
+   "size": "40 MB",
+   "files": 56,
+   "granularity": "Census block",
+   "keyFields": [
+    "geoid_block"
+   ],
+   "builtFrom": [
+    "Combined wildfire perimeters",
+    "Census ACS and TIGER/Line"
+   ],
+   "status": "sealed",
+   "id": "prod-ff-frequency-block",
+   "name": "WUI fire frequency by census block",
+   "table": "prod_fire_frequency.frequency_block",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "Parquet",
+   "vintage": "v2026-11-04",
+   "links": [],
+   "feeds": [
+    "X"
+   ],
+   "sizeBytes": 40478986,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "per state/territory USPS code (56 files): fire_frequency_block_<ST>.parquet",
+   "sourcePath": "outputs/POC/fire_frequency-2026-11-04-05:54/",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (fire_frequency-2026-11-04-05:54). Full disk-sharded scan across all 56 state/territory files (7,942,071 rows) verified 15-character 'geoid_block' is 100% globally unique with 0 nulls across all non-water 2020 Census blocks (from TIGER 2025). No explicit year column in table; rates aggregate the 42-year 1984-2025 fire record.",
+   "columns": [
+    {
+     "dataset_id": "prod-ff-frequency-block",
+     "column": "geoid_block",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "15-character 2020 Census block GEOID (from TIGER 2025)",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-ff-frequency-block",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-frequency-block",
+     "column": "n_fires",
+     "data_type": "int32",
+     "unit": "count",
+     "null_code": "",
+     "description": "Total distinct wildfires of 1984-2025 within 804.672 m (0.5 mile) of the census block (0 where none)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-ff-frequency-block",
+     "column": "fires_per_year",
+     "data_type": "double",
+     "unit": "fires/year",
+     "null_code": "",
+     "description": "Annualized wildfire frequency n_fires / 42 over 1984-2025",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_imputation",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": null,
+   "attributes": 10,
+   "size": "549 MB",
+   "files": 195,
+   "granularity": "Model artifact, by state",
+   "keyFields": [],
+   "builtFrom": [
+    "Prepared parcel table"
+   ],
+   "status": "sealed",
+   "id": "prod-imp-models",
+   "name": "Imputation models (XGBoost)",
+   "table": "prod_imputation.models",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "XGBoost UBJSON (.ubj), JSON",
+   "vintage": "v2026-11-06",
+   "links": [],
+   "feeds": [
+    "Eb",
+    "Lp"
+   ],
+   "sizeBytes": 549201417,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "per state/territory USPS code and model spec (55 jurisdictions x {share, level}): <ST>_<spec>.json (110 files) and <ST>_<spec>.ubj (85 files)",
+   "sourcePath": "outputs/POC/imputation-2026-11-06-07:00/models/",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (imputation-2026-11-06-07:00). records=null because dataset consists of per-state XGBoost model artifacts rather than tabular rows: 110 sidecar metadata .json files (55 states/territories excluding AS x 2 specs: tier 4 'share' and tier 5 'level') and 85 .ubj tree files (the remaining 25 state-spec pairs had status='too_few_to_impute' or rule coverage and needed no fitted tree file). attributes=10 is the union of top-level keys across all 110 JSON files (7 keys when unmodelled, 10 keys when modelled: 'spec', 'tier', 'status', 'n_to_impute', 'n_training', 'mode', 'features', 'best_iteration', 'county_effects', 'calibration'). Trained on 2025 LightBox assessment snapshot.",
+   "columns": [
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "spec",
+     "data_type": "string",
+     "unit": "",
+     "null_code": "",
+     "description": "Imputation model specification ('share' for tier 4 or 'level' for tier 5; in <ST>_<spec>.json paired with <ST>_<spec>.ubj)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "tier",
+     "data_type": "int",
+     "unit": "",
+     "null_code": "",
+     "description": "Imputation tier integer (4 for share model, 5 for level model)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "status",
+     "data_type": "string",
+     "unit": "",
+     "null_code": "",
+     "description": "Model training status for the state/spec (e.g. 'modelled', 'too_few_to_impute')",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "n_to_impute",
+     "data_type": "int",
+     "unit": "count",
+     "null_code": "",
+     "description": "Number of parcels in the state assigned to this model tier",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "n_training",
+     "data_type": "int",
+     "unit": "count",
+     "null_code": "",
+     "description": "Number of observed parcels used to fit the final state model",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "mode",
+     "data_type": "string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Chosen prediction mode after cross-validation ('raw' or 'calibrated'; null when unmodelled)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "features",
+     "data_type": "json_array<string>",
+     "unit": "",
+     "null_code": "",
+     "description": "JSON array of predictor feature names fed to the XGBoost booster",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "best_iteration",
+     "data_type": "int",
+     "unit": "count",
+     "null_code": "",
+     "description": "Early-stopped XGBoost iteration count (present when status='modelled')",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "county_effects",
+     "data_type": "json_object",
+     "unit": "",
+     "null_code": "",
+     "description": "JSON mapping of county FIPS to empirical-Bayes shrunken residual log intercepts (present when status='modelled')",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-models",
+     "column": "calibration",
+     "data_type": "json_object",
+     "unit": "",
+     "null_code": "",
+     "description": "JSON band-level total-preserving calibration factors (present when status='modelled')",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_imputation",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 145382169,
+   "attributes": 9,
+   "size": "2 GB",
+   "files": 55,
+   "granularity": "Parcel",
+   "keyFields": [
+    "parcel_id"
+   ],
+   "builtFrom": [
+    "LightBox parcel and building data",
+    "USA Structures (structure type)"
+   ],
+   "status": "sealed",
+   "id": "prod-imp-imputed-values",
+   "name": "Imputed parcel improvement values",
+   "table": "prod_imputation.imputed_values",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "Parquet",
+   "vintage": "v2026-11-06",
+   "links": [],
+   "feeds": [
+    "Eb",
+    "Lp"
+   ],
+   "sizeBytes": 2208874198,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "per state/territory USPS code (55 files, excluding AS): imputed_values_<ST>.parquet",
+   "sourcePath": "outputs/POC/imputation-2026-11-06-07:00/",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (imputation-2026-11-06-07:00). Full 32-shard exact deduplication scan across all 55 files (145,382,169 rows) verified 'parcel_id' is 100% globally unique both within and across state files (0 duplicates, 0 nulls). American Samoa (AS) has no file because raw/LightBox/imputation_inputs/AS_imprv_predictors.parquet has 0 rows. No explicit year column in table; values represent 2025 tax-assessed improvement dollars.",
+   "columns": [
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "parcel_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Unique LightBox parcel identifier (from parcel_lid)",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "county_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "5-character county FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "tier",
+     "data_type": "int8",
+     "unit": "ordinal tier (1-5)",
+     "null_code": "",
+     "description": "Assigned imputation tier: 1 observed, 2 zero_rule, 3 ratio/identity rule, 4 share_model, 5 level_model",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "tier_label",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Human-readable tier label ('observed', 'zero_rule', 'ratio_rule', 'identity_rule', 'share_model', 'level_model')",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "method",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Specific estimation rule or model mode applied to produce imprv_value_usd",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "imprv_value_usd",
+     "data_type": "int64",
+     "unit": "USD (2025 assessment)",
+     "null_code": "null",
+     "description": "Observed or imputed 2025 tax-assessed improvement value in integer USD; null only where un-imputable",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "low_confidence",
+     "data_type": "bool",
+     "unit": "",
+     "null_code": "",
+     "description": "True when imputed via tier 5 level_model (assessed total missing)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-imp-imputed-values",
+     "column": "review_flag",
+     "data_type": "bool",
+     "unit": "",
+     "null_code": "",
+     "description": "True when prediction triggered QA/extreme-value review criteria",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_damage_model",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 132522,
+   "attributes": 15,
+   "size": "10 MB",
+   "files": 1,
+   "granularity": "Inspected structure",
+   "keyFields": [
+    "dins_id"
+   ],
+   "builtFrom": [
+    "CAL FIRE Damage Inspection (DINS)"
+   ],
+   "status": "sealed",
+   "id": "prod-dm-dins-inspections",
+   "name": "Cleaned CAL FIRE DINS inspections",
+   "table": "prod_damage_model.dins_inspections",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "GeoParquet",
+   "vintage": "v2026-11-05",
+   "links": [],
+   "feeds": [
+    "Lp"
+   ],
+   "sizeBytes": 10056440,
+   "governanceSource": null,
+   "geometryType": "Point",
+   "crs": 4326,
+   "partitioning": "none; single file dins_inspections.parquet",
+   "sourcePath": "outputs/POC/damage_model-2026-11-05-05:41/dins_inspections.parquet",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (damage_model-2026-11-05-05:41). 15 data attributes (excluding WKB 'geometry' column and GeoParquet 1.1 covering 'bbox' struct; 17 total physical Parquet columns). Full scan of all 132,522 rows verified 'dins_id' is 100% unique with 0 nulls, all 132,522 geometries are Point in EPSG:4326, and 'fire_year' / 'incident_start_date' spans 2013-08-07 to 2025-11-23. 'damage_class' (0-4) is null for non-class damage statuses such as Inaccessible.",
+   "columns": [
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "dins_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Unique CAL FIRE DINS structure inspection identifier (from GLOBALID)",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "fire_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "DINS incident identifier formatted as DINS-<fire_year>-<INCIDENT NAME>",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "fire_name",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "CAL FIRE incident name",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "incident_number",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "CAL FIRE / interagency incident number",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "fire_year",
+     "data_type": "int16",
+     "unit": "year",
+     "null_code": "",
+     "description": "Calendar year of incident_start_date (2013-2025)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "incident_start_date",
+     "data_type": "timestamp[ms]",
+     "unit": "UTC timestamp (ms)",
+     "null_code": "",
+     "description": "Fire incident start date",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "damage",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Original CAL FIRE DINS damage inspection label",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "damage_class",
+     "data_type": "int8",
+     "unit": "ordinal class (0-4)",
+     "null_code": "null",
+     "description": "Mapped damage class: 0 No Damage, 1 Affected (>0-10%), 2 Minor (10-25%), 3 Major (25-50%), 4 Destroyed (>50%); null for other values such as Inaccessible",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "structure_category",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "DINS broad structure category (e.g. Single Residence, Other Minor Structure)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "structure_type",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Detailed DINS structure type",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state FIPS code ('06' for California)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "county_name",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "County name recorded in DINS",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "apn",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Assessor Parcel Number as recorded in DINS",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "assessed_improved_value_usd",
+     "data_type": "double",
+     "unit": "USD (fire-time tax roll)",
+     "null_code": "null",
+     "description": "Fire-time tax-assessed improved value in USD as recorded on the DINS record",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "year_built",
+     "data_type": "int16",
+     "unit": "year",
+     "null_code": "null",
+     "description": "Structure year built (valid range 1800-2026; out-of-range set to null)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "geometry",
+     "data_type": "binary",
+     "unit": "degrees (EPSG:4326)",
+     "null_code": "",
+     "description": "WKB Point geometry of the inspected structure in EPSG:4326",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-dins-inspections",
+     "column": "bbox",
+     "data_type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+     "unit": "degrees (EPSG:4326)",
+     "null_code": "",
+     "description": "GeoParquet 1.1 covering bounding-box struct (xmin, ymin, xmax, ymax)",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_damage_model",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": null,
+   "attributes": 4,
+   "size": "2 MB",
+   "files": 4,
+   "granularity": "Model artifact",
+   "keyFields": [],
+   "builtFrom": [
+    "Cleaned CAL FIRE DINS inspections",
+    "Monitoring Trends in Burn Severity (MTBS)",
+    "LightBox parcel and building data"
+   ],
+   "status": "sealed",
+   "id": "prod-dm-models",
+   "name": "DINS-ML damage models (XGBoost)",
+   "table": "prod_damage_model.models",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "XGBoost UBJSON (.ubj), JSON",
+   "vintage": "v2026-11-05",
+   "links": [],
+   "feeds": [
+    "Lp"
+   ],
+   "sizeBytes": 1833248,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "by model target (2 models x 2 files = 4 files): destroyed.{ubj,json} and multiclass.{ubj,json}",
+   "sourcePath": "outputs/POC/damage_model-2026-11-05-05:41/models/",
+   "updateFrequency": "Static",
+   "notes": "records=null because dataset consists of 2 trained XGBoost 3.2.0 model artifacts (binary P(destroyed) and 5-class damage model), each stored as an UBJSON booster tree file (.ubj) paired with a sidecar metadata .json file (4 files total). attributes=4 counts the 4 top-level JSON keys in each sidecar file ('recipe', 'classes', 'hot_deck', 'xgboost_version'; the models take 17 tabular input features). Trained on 2013-2025 CAL FIRE DINS inspections.",
+   "columns": [
+    {
+     "dataset_id": "prod-dm-models",
+     "column": "recipe",
+     "data_type": "json_object",
+     "unit": "",
+     "null_code": "",
+     "description": "JSON object specifying model hyperparameters, feature list, and training recipe (in destroyed.json and multiclass.json; paired with XGBoost UBJSON tree files *.ubj)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-models",
+     "column": "classes",
+     "data_type": "json_object",
+     "unit": "",
+     "null_code": "",
+     "description": "JSON mapping of target class codes and labels",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-models",
+     "column": "hot_deck",
+     "data_type": "json_object",
+     "unit": "",
+     "null_code": "",
+     "description": "JSON donor pools used for hot-deck imputation of missing LightBox building attributes",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-models",
+     "column": "xgboost_version",
+     "data_type": "string",
+     "unit": "",
+     "null_code": "",
+     "description": "XGBoost library version string used to serialize the .ubj booster ('3.2.0')",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_damage_model",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 186445,
+   "attributes": 20,
+   "size": "20 MB",
+   "files": 53,
+   "granularity": "Building x fire",
+   "keyFields": [
+    "bldg_id",
+    "fire_id"
+   ],
+   "builtFrom": [
+    "DINS-ML damage models (XGBoost)",
+    "LightBox parcel and building data",
+    "Monitoring Trends in Burn Severity (MTBS)",
+    "USA Wildlands and WUI Vector Tiles V2",
+    "Combined wildfire perimeters"
+   ],
+   "status": "sealed",
+   "id": "prod-dm-damage-predictions",
+   "name": "Predicted damage for buildings exposed to fire",
+   "table": "prod_damage_model.damage_predictions",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "GeoParquet",
+   "vintage": "v2026-11-05",
+   "links": [],
+   "feeds": [
+    "Lp"
+   ],
+   "sizeBytes": 19878693,
+   "governanceSource": null,
+   "geometryType": "Point",
+   "crs": 4326,
+   "partitioning": "per state/territory USPS code (53 files): damage_predictions_<ST>.parquet",
+   "sourcePath": "outputs/POC/damage_model-2026-11-05-05:41/",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (damage_model-2026-11-05-05:41; an unsealed colleague workspace run also exists under outputs/Alpha/damage_model-2026-12-02-17:38/). 20 data attributes in every file (excluding WKB 'geometry' and GeoParquet 'bbox' struct; 22 total Parquet columns). Full disk-sharded scan across all 53 files (186,445 rows) verified composite key ('bldg_id', 'fire_id') is 100% globally unique with 0 nulls, all geometries are Point (building footprint centers) in EPSG:4326, and 'fire_year' spans 2014-2025. Three of 56 jurisdictions (AS, DE, MP) have no prediction file because AS has no LightBox building_attributes file and DE/MP had zero exposed buildings in 2014-2025.",
+   "columns": [
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "bldg_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "LightBox building footprint identifier (from building_lid)",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "fire_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Combined wildfire perimeter identifier (<year>-<n>) from prod-ff-perimeters-combined",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "parcel_id",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Associated LightBox parcel identifier (from parcel_lid)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "county_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "5-character county FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "fire_name",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "null",
+     "description": "Wildfire name from combined perimeters",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "fire_year",
+     "data_type": "int16",
+     "unit": "year",
+     "null_code": "",
+     "description": "Wildfire year (2014-2025)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "fire_source",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Source dataset of the matched wildfire perimeter ('ifph', 'wfigs', or 'mtbs')",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "fire_acres",
+     "data_type": "double",
+     "unit": "acres",
+     "null_code": "",
+     "description": "Area of the matched wildfire perimeter in acres",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "dist_to_perimeter_m",
+     "data_type": "double",
+     "unit": "m",
+     "null_code": "",
+     "description": "Signed distance from building footprint center to burned perimeter edge (0 inside, up to 100 m outside)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "p_class_no_damage",
+     "data_type": "float",
+     "unit": "probability (0-1)",
+     "null_code": "",
+     "description": "Combined predicted probability of class 0 (No Damage)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "p_class_affected",
+     "data_type": "float",
+     "unit": "probability (0-1)",
+     "null_code": "",
+     "description": "Combined predicted probability of class 1 (Affected, >0-10%)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "p_class_minor",
+     "data_type": "float",
+     "unit": "probability (0-1)",
+     "null_code": "",
+     "description": "Combined predicted probability of class 2 (Minor, 10-25%)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "p_class_major",
+     "data_type": "float",
+     "unit": "probability (0-1)",
+     "null_code": "",
+     "description": "Combined predicted probability of class 3 (Major, 25-50%)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "p_class_destroyed",
+     "data_type": "float",
+     "unit": "probability (0-1)",
+     "null_code": "",
+     "description": "Combined predicted probability of class 4 (Destroyed, >50%), equal to p_destroyed",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "p_destroyed",
+     "data_type": "float",
+     "unit": "probability (0-1)",
+     "null_code": "",
+     "description": "Binary XGBoost model predicted probability of structure destruction",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "pred_damage_class",
+     "data_type": "int8",
+     "unit": "ordinal class (0-4)",
+     "null_code": "",
+     "description": "Most likely predicted damage class (argmax over classes 0 to 4)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "expected_damage_ratio",
+     "data_type": "double",
+     "unit": "ratio (0-1)",
+     "null_code": "",
+     "description": "Probability-weighted expected damage ratio using class midpoints (0, 0.05, 0.175, 0.38, 1.0)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "has_mtbs_severity",
+     "data_type": "bool",
+     "unit": "",
+     "null_code": "",
+     "description": "True when MTBS burn-severity mosaic values were available for the building and fire year",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "has_building_attributes",
+     "data_type": "bool",
+     "unit": "",
+     "null_code": "",
+     "description": "True when LightBox floor ratio and year built were both observed (false if missing/hot-decked)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "geometry",
+     "data_type": "binary",
+     "unit": "degrees (EPSG:4326)",
+     "null_code": "",
+     "description": "WKB Point geometry of the LightBox building footprint center in EPSG:4326",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-dm-damage-predictions",
+     "column": "bbox",
+     "data_type": "struct<xmin: double, ymin: double, xmax: double, ymax: double>",
+     "unit": "degrees (EPSG:4326)",
+     "null_code": "",
+     "description": "GeoParquet 1.1 covering bounding-box struct (xmin, ymin, xmax, ymax)",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_bric",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 2746519,
+   "attributes": 12,
+   "size": "38 MB",
+   "files": 1,
+   "granularity": "Census block group x year",
+   "keyFields": [
+    "geoid_bg",
+    "year"
+   ],
+   "builtFrom": [
+    "Baseline Resilience Indicators for Communities (BRIC)",
+    "Census ACS and TIGER/Line"
+   ],
+   "status": "sealed",
+   "id": "prod-bric-blockgroup",
+   "name": "BRIC community resilience by block group",
+   "table": "prod_bric.blockgroup",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "Parquet",
+   "vintage": "v2026-11-06",
+   "links": [],
+   "feeds": [
+    "CRF"
+   ],
+   "sizeBytes": 37501792,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "none; single file bric_blockgroup.parquet",
+   "sourcePath": "outputs/POC/bric-2026-11-06-12:38/bric_blockgroup.parquet",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (bric-2026-11-06-12:38; supersedes unsealed bric-2026-11-04-03:01). Full scan of all 2,746,519 rows verified composite primary key ('geoid_bg', 'year') is 100% unique with 0 nulls. BRIC capital scores are null for zero-population block groups; Puerto Rico ('state_fips' = '72') rows are flagged with extrapolated=true.",
+   "columns": [
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "geoid_bg",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "12-character Census block group GEOID",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "year",
+     "data_type": "int16",
+     "unit": "year",
+     "null_code": "",
+     "description": "ACS 5-year release end year (2013-2024)",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "extrapolated",
+     "data_type": "bool",
+     "unit": "",
+     "null_code": "",
+     "description": "True where official county BRIC is not published and scores are extrapolated outside training states (e.g. Puerto Rico FIPS 72)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_total",
+     "data_type": "float",
+     "unit": "index (BRIC 2020 scale)",
+     "null_code": "null",
+     "description": "Predicted composite BRIC resilience score mapped to BRIC 2020 scale; null for zero-population block groups",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_social",
+     "data_type": "float",
+     "unit": "index (0-1 scale)",
+     "null_code": "null",
+     "description": "Predicted social resilience capital sub-index on BRIC 2020 scale; null without population",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_economic",
+     "data_type": "float",
+     "unit": "index (0-1 scale)",
+     "null_code": "null",
+     "description": "Predicted economic resilience capital sub-index on BRIC 2020 scale; null without population",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_housing",
+     "data_type": "float",
+     "unit": "index (0-1 scale)",
+     "null_code": "null",
+     "description": "Predicted housing/infrastructure resilience capital sub-index on BRIC 2020 scale; null without population",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_community",
+     "data_type": "float",
+     "unit": "index (0-1 scale)",
+     "null_code": "null",
+     "description": "Predicted community capital resilience sub-index on BRIC 2020 scale; null without population",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_institutional",
+     "data_type": "float",
+     "unit": "index (0-1 scale)",
+     "null_code": "null",
+     "description": "Predicted institutional resilience capital sub-index on BRIC 2020 scale; null without population",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_environmental",
+     "data_type": "float",
+     "unit": "index (0-1 scale)",
+     "null_code": "null",
+     "description": "Predicted environmental resilience capital sub-index on BRIC 2020 scale; null without population",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-bric-blockgroup",
+     "column": "bric_total_pct",
+     "data_type": "int8",
+     "unit": "percentile (1-100)",
+     "null_code": "null",
+     "description": "National percentile rank (1 to 100) of bric_total within the ACS year; null without population",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_wei",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 242099,
+   "attributes": 10,
+   "size": "2 MB",
+   "files": 1,
+   "granularity": "Census block group",
+   "keyFields": [
+    "geoid_bg"
+   ],
+   "builtFrom": [
+    "WUI exposure index (WEI) by census block",
+    "Census ACS and TIGER/Line"
+   ],
+   "status": "sealed",
+   "id": "prod-wei-blockgroup",
+   "name": "WUI exposure index (WEI) by block group",
+   "table": "prod_wei.blockgroup",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "Parquet",
+   "vintage": "v2026-11-06",
+   "links": [],
+   "feeds": [
+    "WEI"
+   ],
+   "sizeBytes": 2492096,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "none; single file wei_blockgroup.parquet",
+   "sourcePath": "outputs/POC/wei-2026-11-08-22:22/wei_blockgroup.parquet",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (wei-2026-11-08-22:22). Actual file schema has 10 columns (geoid_bg, state_fips, zone_weight_source, n_blocks, n_blocks_with_wei, wei, spatial_exposure, landscape_hazard, fire_weather, mean_weight). Full scan of all 242,099 rows verified 'geoid_bg' is 100% unique with 0 nulls. Note 242,099 block groups (2 more than fire_frequency_blockgroup's 242,097 because blockgroup parents are derived from land blocks in TIGER 2025). Outside CONUS (AK, HI, PR, territories), 'landscape_hazard', 'fire_weather', and 'wei' are null because WHP CONUS and ERA5-Land CONUS FWI cover contiguous states only. Synthesizes 2020 Census block housing/population, 2023 WHP, 2025 WUI zones, and 2010-2025 FWI.",
+   "columns": [
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "geoid_bg",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "12-character Census block group GEOID",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "zone_weight_source",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Post-fire loss dataset supplying WUI zone weights ('dins' for California, 'usgs' for all other states)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "n_blocks",
+     "data_type": "int64",
+     "unit": "count",
+     "null_code": "",
+     "description": "Total land census blocks inside the block group",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "n_blocks_with_wei",
+     "data_type": "int64",
+     "unit": "count",
+     "null_code": "",
+     "description": "Number of land census blocks in the block group with a non-null WEI",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "wei",
+     "data_type": "double",
+     "unit": "index (0-100)",
+     "null_code": "null",
+     "description": "Block group WUI Exposure Index (0 to 100, weighted mean of block WEIs with missing-WEI blocks counted as 0, Eq. R5; null if n_blocks_with_wei == 0, including outside CONUS)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "spatial_exposure",
+     "data_type": "double",
+     "unit": "score (0-1)",
+     "null_code": "null",
+     "description": "Block group weighted mean spatial exposure component S (0 to 1)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "landscape_hazard",
+     "data_type": "double",
+     "unit": "score (0-1)",
+     "null_code": "null",
+     "description": "Block group weighted mean WHP landscape hazard percentile component H (0 to 1; null outside CONUS)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "fire_weather",
+     "data_type": "double",
+     "unit": "score (0-1)",
+     "null_code": "null",
+     "description": "Block group weighted mean ERA5-Land fire weather component F (0 to 1; null outside CONUS)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-blockgroup",
+     "column": "mean_weight",
+     "data_type": "string",
+     "unit": "",
+     "null_code": "",
+     "description": "Weighting scheme used to aggregate blocks to the block group ('housing_units', 'population', or 'equal')",
+     "is_key": "false"
+    }
+   ]
+  },
+  {
+   "layer": "Pipeline product",
+   "schema": "prod_wei",
+   "access": "S3 (internal)",
+   "governance": "Internal, not public",
+   "records": 7942071,
+   "attributes": 10,
+   "size": "106 MB",
+   "files": 56,
+   "granularity": "Census block",
+   "keyFields": [
+    "geoid_block"
+   ],
+   "builtFrom": [
+    "WEI block components",
+    "Census ACS and TIGER/Line"
+   ],
+   "status": "sealed",
+   "id": "prod-wei-block",
+   "name": "WUI exposure index (WEI) by census block",
+   "table": "prod_wei.block",
+   "provider": "FireRisk pipeline (ULRI)",
+   "format": "Parquet",
+   "vintage": "v2026-11-06",
+   "links": [],
+   "feeds": [
+    "WEI"
+   ],
+   "sizeBytes": 105941565,
+   "governanceSource": null,
+   "geometryType": "none",
+   "crs": null,
+   "partitioning": "per state/territory USPS code (56 files): wei_block_<ST>.parquet",
+   "sourcePath": "outputs/POC/wei-2026-11-08-22:22/",
+   "updateFrequency": "Static",
+   "notes": "Measured from latest sealed POC run (wei-2026-11-08-22:22). Full disk-sharded scan across all 56 state/territory files (7,942,071 rows) verified 'geoid_block' is 100% globally unique with 0 nulls; 'geoid_bg' joins to wei_blockgroup. Outside CONUS (AK, HI, PR, territories) and in blocks with no burnable WHP cell, 'landscape_hazard' and 'wei' are null.",
+   "columns": [
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "geoid_block",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "15-character 2020 Census block GEOID (from TIGER 2025)",
+     "is_key": "true"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "geoid_bg",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "12-character parent block group GEOID",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "state_fips",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "2-character state or territory FIPS code",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "housing_units",
+     "data_type": "int64",
+     "unit": "count",
+     "null_code": "",
+     "description": "2020 Census housing unit count of the block",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "population",
+     "data_type": "int64",
+     "unit": "count",
+     "null_code": "",
+     "description": "2020 Census population count of the block",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "zone_weight_source",
+     "data_type": "large_string",
+     "unit": "",
+     "null_code": "",
+     "description": "Post-fire loss dataset supplying WUI zone weights ('dins' for California, 'usgs' for all other states)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "spatial_exposure",
+     "data_type": "double",
+     "unit": "score (0-1)",
+     "null_code": "",
+     "description": "Zone-weighted exponential distance-decay proximity score S to wildland, ignition, and ember zones (Eq. R1)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "landscape_hazard",
+     "data_type": "double",
+     "unit": "score (0-1)",
+     "null_code": "null",
+     "description": "Mean national burnable-land WHP 2023 percentile rank H of the block (Eq. R2; null where unburnable or outside CONUS)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "fire_weather",
+     "data_type": "double",
+     "unit": "score (0-1)",
+     "null_code": "null",
+     "description": "Scaled May-Oct ERA5-Land extreme FWI frequency/severity/persistence score F (Eq. R3; null outside CONUS)",
+     "is_key": "false"
+    },
+    {
+     "dataset_id": "prod-wei-block",
+     "column": "wei",
+     "data_type": "double",
+     "unit": "index (0-100)",
+     "null_code": "null",
+     "description": "Calibrated block WUI Exposure Index (Eq. R4, ~0.99 to 100; null where landscape_hazard or fire_weather is null)",
+     "is_key": "false"
+    }
+   ]
+  }
+ ]
+}
